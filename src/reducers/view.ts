@@ -432,6 +432,9 @@ export const createViewReducerBuilderManager = <S extends ViewState>(initialStat
             if (!action.payload.isTab) {
                 state.pendingDataChanges = initialViewState.pendingDataChanges
                 state.pendingDataChangesNow = initialViewState.pendingDataChangesNow
+                // Validation fails belong to the pending changes dropped above: if they stay in the store, the
+                // "Required fields are missing" check blocks operations of the same BC on any other view
+                state.pendingValidationFails = initialViewState.pendingValidationFails
             }
             state.popupData = initialViewState.popupData
             state.selectedRow = initialViewState.selectedRow
